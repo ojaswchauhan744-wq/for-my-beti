@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SORRY VED ❤️</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ================================================= */
+        /* RESET & BASE                                      */
+        /* ================================================= */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #0f0508;
+            min-height: 100vh;
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 2rem 1rem;
+            position: relative;
+            color: #fff;
+        }
+
+        /* ================================================= */
+        /* WELCOME SCREEN                                    */
+        /* ================================================= */
+        #welcome-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 2rem;
+            z-index: 100;
+            background-color: transparent; /* Match body bg */
+            transition: opacity 1s ease;
+        }
+
+        .welcome-gif {
+            max-width: 80%;
+            max-height: 40vh;
+            border-radius: 16px;
+            box-shadow: 0 0 30px rgba(255, 20, 147, 0.4);
+            object-fit: contain;
+        }
+
+        .glass-button {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 24px;
+            padding: 1.5rem 3rem;
+            color: #fff;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.25rem;
+            font-weight: 500;
+            text-align: center;
+            cursor: pointer;
+            box-shadow: 
+                0 8px 32px 0 rgba(255, 20, 147, 0.2),
+                inset 0 0 20px rgba(255, 255, 255, 0.05);
+            transition: all 0.3s ease;
+            line-height: 1.8;
+            letter-spacing: 1px;
+        }
+
+        .glass-button:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: scale(1.05);
+            box-shadow: 0 12px 40px 0 rgba(255, 20, 147, 0.4);
+        }
+
+        /* ================================================= */
+        /* BACKGROUND & GLOW EFFECTS                         */
+        /* ================================================= */
+        .bg-layer {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: -2;
+            background: linear-gradient(135deg, #1a0813 0%, #3a0a1f 50%, #1a0813 100%);
+            animation: bgShift 15s ease-in-out infinite alternate;
+        }
+
+        .glow-orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(100px);
+            opacity: 0.6;
+            z-index: -1;
+            animation: floatOrb 20s infinite alternate cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .orb-1 {
+            width: 400px;
+            height: 400px;
+            background: #ff1493;
+            top: -10%;
+            left: -10%;
+            animation-delay: 0s;
+        }
+
+        .orb-2 {
+            width: 500px;
+            height: 500px;
+            background: #ff69b4;
+            bottom: -20%;
+            right: -10%;
+            animation-delay: -5s;
+        }
+
+        .orb-3 {
+            width: 300px;
+            height: 300px;
+            background: #ff007f;
+            top: 40%;
+            left: 40%;
+            animation-delay: -10s;
+        }
+
+        @keyframes bgShift {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 100% 50%; }
+        }
+
+        @keyframes floatOrb {
+            0% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(50px, -50px) scale(1.1); }
+            66% { transform: translate(-30px, 40px) scale(0.9); }
+            100% { transform: translate(0, 0) scale(1); }
+        }
+
+        /* ================================================= */
+        /* PARTICLES & HEARTS                                */
+        /* ================================================= */
+        #particles-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .heart {
+            position: absolute;
+            bottom: -5vh;
+            color: #ff69b4;
+            filter: drop-shadow(0 0 5px rgba(255, 105, 180, 0.8));
+            animation: floatUp linear forwards;
+            opacity: 0;
+        }
+
+        @keyframes floatUp {
+            0% { 
+                transform: translateY(0) scale(0.5) rotate(0deg); 
+                opacity: 0; 
+            }
+            10% { 
+                opacity: 1; 
+            }
+            90% { 
+                opacity: 1; 
+            }
+            100% { 
+                transform: translateY(-110vh) scale(1.2) rotate(360deg); 
+                opacity: 0; 
+            }
+        }
+
+        /* ================================================= */
+        /* MAIN CONTAINER                                    */
+        /* ================================================= */
+        .container {
+            position: relative;
+            z-index: 10;
+            width: 100%;
+            max-width: 800px;
+            display: none; /* Initially hidden */
+            flex-direction: column;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        /* ================================================= */
+        /* TITLE                                             */
+        /* ================================================= */
+        .title-container {
+            text-align: center;
+            margin-top: 2rem;
+            min-height: 80px;
+        }
+
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(3rem, 8vw, 6rem);
+            color: #fff;
+            text-shadow: 
+                0 0 10px #ff1493,
+                0 0 20px #ff1493,
+                0 0 40px #ff007f,
+                0 0 80px #ff007f;
+            animation: breathe 3s ease-in-out infinite alternate;
+            display: inline-block;
+        }
+
+        .cursor {
+            display: inline-block;
+            width: 4px;
+            height: 1em;
+            background-color: #fff;
+            margin-left: 5px;
+            vertical-align: middle;
+            box-shadow: 0 0 10px #ff69b4, 0 0 20px #ff69b4;
+            animation: blink 1s step-end infinite;
+        }
+
+        @keyframes breathe {
+            0% { transform: scale(1); filter: brightness(1); }
+            100% { transform: scale(1.05); filter: brightness(1.2); }
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        /* ================================================= */
+        /* MESSAGE BOX (GLASSMORPHISM)                       */
+        /* ================================================= */
+        .message-box {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 24px;
+            padding: 2rem;
+            box-shadow: 
+                0 8px 32px 0 rgba(255, 20, 147, 0.15),
+                inset 0 0 20px rgba(255, 255, 255, 0.05);
+            position: relative;
+            overflow: hidden;
+            animation: fadeInGlass 2s ease-out forwards;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        /* Glass Shine Effect */
+        .message-box::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 50%;
+            height: 100%;
+            background: linear-gradient(
+                to right,
+                rgba(255, 255, 255, 0) 0%,
+                rgba(255, 255, 255, 0.1) 50%,
+                rgba(255, 255, 255, 0) 100%
+            );
+            transform: skewX(-20deg);
+            animation: glassShine 6s infinite;
+        }
+
+        .message-content {
+            font-size: clamp(1rem, 2.5vw, 1.25rem);
+            line-height: 1.8;
+            font-weight: 300;
+            letter-spacing: 0.5px;
+            color: #fce4ec;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+            max-height: 250px;
+            overflow-y: auto;
+            padding-right: 10px;
+        }
+
+        /* Custom Scrollbar for Message Box */
+        .message-content::-webkit-scrollbar {
+            width: 6px;
+        }
+        .message-content::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+        }
+        .message-content::-webkit-scrollbar-thumb {
+            background: rgba(255, 105, 180, 0.5);
+            border-radius: 10px;
+        }
+        .message-content::-webkit-scrollbar-thumb:hover {
+            background: rgba(255, 105, 180, 0.8);
+        }
+
+        @keyframes fadeInGlass {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes glassShine {
+            0% { left: -100%; }
+            20% { left: 200%; }
+            100% { left: 200%; }
+        }
+
+        /* ================================================= */
+        /* SLIDESHOW                                         */
+        /* ================================================= */
+        .slideshow-wrapper {
+            width: 100%;
+            aspect-ratio: 16/9;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 24px;
+            padding: 10px;
+            box-shadow: 
+                0 15px 35px rgba(255, 20, 147, 0.2),
+                inset 0 0 15px rgba(255, 255, 255, 0.05);
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInGlass 2s ease-out 1s forwards;
+        }
+
+        .slideshow-container {
+            width: 100%;
+            height: 100%;
+            border-radius: 16px;
+            overflow: hidden;
+            position: relative;
+            background: #000;
+        }
+
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            opacity: 0;
+            transform: scale(1);
+            transition: opacity 1.5s ease-in-out, transform 6s linear;
+        }
+
+        .slide.active {
+            opacity: 1;
+            transform: scale(1.15); /* Ken Burns effect */
+        }
+
+        /* ================================================= */
+        /* RESPONSIVE DESIGN                                 */
+        /* ================================================= */
+        @media (max-width: 768px) {
+            .container { gap: 1.5rem; }
+            .message-box { padding: 1.5rem; }
+            .slideshow-wrapper { aspect-ratio: 4/5; } /* Taller for mobile */
+        }
+
+        @media (max-width: 480px) {
+            .container { padding: 0 0.5rem; }
+            .message-box { padding: 1.25rem; }
+            .message-content { font-size: 0.95rem; line-height: 1.6; max-height: 200px; }
+            .slideshow-wrapper { aspect-ratio: 1/1; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Background Elements -->
+    <div class="bg-layer"></div>
+    <div class="glow-orb orb-1"></div>
+    <div class="glow-orb orb-2"></div>
+    <div class="glow-orb orb-3"></div>
+    <div id="particles-container"></div>
+
+    <!-- Background Audio -->
+    <audio id="bg-audio" loop preload="auto">
+        <source src="audio/song.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Welcome Screen -->
+    <div id="welcome-screen">
+        <img src="images/sorry.gif" alt="Sorry" class="welcome-gif">
+        <button id="start-btn" class="glass-button">
+            ❤️ Meri Rani Beti, Mera Bacha ❤️<br>
+            ✨ Click Here ✨
+        </button>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container" id="main-container">
+        
+        <!-- Title -->
+        <div class="title-container">
+            <h1><span id="title-text"></span><span class="cursor" id="title-cursor"></span></h1>
+        </div>
+
+        <!-- Message Box -->
+        <div class="message-box">
+            <div class="message-content" id="message-container">
+                <span id="message-text"></span><span class="cursor" id="message-cursor" style="display: none;"></span>
+            </div>
+        </div>
+
+        <!-- Slideshow -->
+        <div class="slideshow-wrapper">
+            <div class="slideshow-container" id="slideshow">
+                <!-- Images injected via JS -->
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        /* ================================================= */
+        /* CONFIGURATION                                     */
+        /* ================================================= */
+        const TITLE_TEXT = "SORRY VED ❤️";
+        const MESSAGE_TEXT = "Ved mujhe maaf kr do please agar maine bhut hurt kiya hai toh tmne bhi mujhe bhut hurt kiya hai main Tmhari shikayat kisi or se toh nhi krunga na please tum mujhe maaf kr do tumhare siwa mujhe kisi or se bat krna bhi acha nhi lgta hai tmhare bina main kuch nhi kr paunga please mujhe maaf kr do mujhe chhod ke mat jao main tmhare bina kuch sehan nhi kr pauga ved please mujhse bat kro unblock kro har traf se contact kr rha hu main tm block kr rhi ho mujhe bhut hurt ho rha hai tm mujhse door mat jao please mere paas aao humein saath rehna hai please ved unblock kr do mujhe maaf kr do mujhe mat door kro khud se main tmhare bina nahi jee paunga please smjho ved";
+        const TOTAL_IMAGES = 12;
+        const SLIDE_DURATION = 2700; // Exactly 2.7 seconds
+
+        /* ================================================= */
+        /* TYPEWRITER LOGIC                                  */
+        /* ================================================= */
+        function sleep(ms) {
+            return new Promise(resolve => setTimeout(resolve, ms));
+        }
+
+        function getRandomDelay(min, max) {
+            return Math.floor(Math.random() * (max - min + 1) + min);
+        }
+
+        async function typeWriterTitle() {
+            const titleEl = document.getElementById('title-text');
+            for (let i = 0; i < TITLE_TEXT.length; i++) {
+                titleEl.textContent += TITLE_TEXT.charAt(i);
+                await sleep(getRandomDelay(80, 150)); // Slightly slower for title
+            }
+            // Keep title cursor blinking, move to message
+            await sleep(1000); // Pause before starting message
+            document.getElementById('message-cursor').style.display = 'inline-block';
+            typeWriterMessage();
+        }
+
+        async function typeWriterMessage() {
+            const msgEl = document.getElementById('message-text');
+            const msgContainer = document.getElementById('message-container');
+            
+            for (let i = 0; i < MESSAGE_TEXT.length; i++) {
+                msgEl.textContent += MESSAGE_TEXT.charAt(i);
+                
+                // Auto-scroll logic
+                msgContainer.scrollTop = msgContainer.scrollHeight;
+                
+                // Variable typing speed between 20ms and 60ms
+                await sleep(getRandomDelay(20, 60));
+            }
+            // Cursor remains blinking naturally via CSS
+        }
+
+        /* ================================================= */
+        /* SLIDESHOW LOGIC (PREMIUM)                         */
+        /* ================================================= */
+        function initSlideshow() {
+            const container = document.getElementById('slideshow');
+            const slides = [];
+
+            // Preload and create image elements
+            for (let i = 1; i <= TOTAL_IMAGES; i++) {
+                const img = new Image();
+                img.src = `images/${i}.jpeg`;
+                img.className = 'slide';
+                img.alt = `Slide ${i}`;
+                
+                // Handle image load error gracefully to prevent broken UI if image missing
+                img.onerror = () => { img.style.display = 'none'; };
+                
+                container.appendChild(img);
+                slides.push(img);
+            }
+
+            // Start Slideshow
+            let currentIndex = 0;
+            
+            // Initial slide
+            setTimeout(() => {
+                if(slides[0]) slides[0].classList.add('active');
+            }, 100);
+
+            // Loop EXACTLY every 2.7s
+            setInterval(() => {
+                if (slides.length === 0) return;
+                
+                // Remove active class from current
+                slides[currentIndex].classList.remove('active');
+                
+                // Calculate next index
+                currentIndex = (currentIndex + 1) % TOTAL_IMAGES;
+                
+                // Add active class to next
+                slides[currentIndex].classList.add('active');
+            }, SLIDE_DURATION);
+        }
+
+        /* ================================================= */
+        /* FLOATING HEARTS ANIMATION                         */
+        /* ================================================= */
+        function createHeart() {
+            const container = document.getElementById('particles-container');
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            
+            // Randomize heart properties
+            const heartIcons = ['❤️', '💖', '💕', '💗', '💓'];
+            heart.innerHTML = heartIcons[Math.floor(Math.random() * heartIcons.length)];
+            
+            // Random horizontal position (0% to 100%)
+            heart.style.left = Math.random() * 100 + 'vw';
+            
+            // Random size (10px to 30px)
+            const size = Math.random() * 20 + 10;
+            heart.style.fontSize = `${size}px`;
+            
+            // Random duration (5s to 12s)
+            const duration = Math.random() * 7 + 5;
+            heart.style.animationDuration = `${duration}s`;
+            
+            // Random delay
+            heart.style.animationDelay = `${Math.random() * 2}s`;
+            
+            container.appendChild(heart);
+            
+            // Clean up DOM after animation finishes
+            setTimeout(() => {
+                heart.remove();
+            }, (duration + 2) * 1000);
+        }
+
+        /* ================================================= */
+        /* START EVENT & INITIALIZATION                      */
+        /* ================================================= */
+        document.getElementById('start-btn').addEventListener('click', () => {
+            const welcomeScreen = document.getElementById('welcome-screen');
+            const audio = document.getElementById('bg-audio');
+            
+            // Fade out the welcome screen
+            welcomeScreen.style.opacity = '0';
+            
+            // Play Audio with Volume Fade-in over 3 seconds
+            audio.volume = 0;
+            audio.play().catch(error => {
+                console.log("Audio playback failed:", error);
+            });
+            
+            let vol = 0;
+            const fadeInterval = setInterval(() => {
+                if (vol < 1) {
+                    vol += 0.05;
+                    audio.volume = Math.min(vol, 1);
+                } else {
+                    clearInterval(fadeInterval);
+                }
+            }, 150); // 150ms * 20 steps = 3000ms = 3 seconds
+
+            // Wait for fade out to complete, then show content
+            setTimeout(() => {
+                welcomeScreen.style.display = 'none';
+                
+                // Show Main Container (title, message, slideshow)
+                document.getElementById('main-container').style.display = 'flex';
+                
+                // Start Hearts Spawner
+                setInterval(createHeart, 400);
+                
+                // Initial hearts burst
+                for(let i=0; i<10; i++) setTimeout(createHeart, i * 100);
+
+                // Start Typewriter
+                setTimeout(typeWriterTitle, 800);
+
+                // Initialize Slideshow
+                initSlideshow();
+            }, 1000); // Matches the 1s CSS transition time
+        });
+
+    </script>
+</body>
+</html>
